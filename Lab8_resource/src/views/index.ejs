@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookstore - Home</title>
+</head>
+<body>
+    <h1>Welcome to the Bookstore</h1>
+
+    <form action="/books/search" method="GET">
+        <input type="text" name="name" placeholder="Search book by name..." required>
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    <form action="/books" method="GET">
+        <button type="submit">View All Books</button>
+    </form>
+</body>
+</html>

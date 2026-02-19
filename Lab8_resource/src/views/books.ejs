@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book List</title>
+</head>
+<body>
+    <h1>Book List</h1>
+
+    <fieldset>
+        <legend>Add New Book</legend>
+        <form action="/books" method="POST">
+            <input type="text" name="bookName" placeholder="Enter book name..." required>
+            <button type="submit">Add Book</button>
+        </form>
+    </fieldset>
+
+    <hr>
+
+    <% if (typeof searchQuery !== 'undefined') { %>
+        <h2>Search Results for: "<%= searchQuery %>"</h2>
+        <a href="/books">Clear Search / View All</a>
+    <% } %>
+
+    <ul>
+        <% if (books && books.length > 0) { %>
+            <% books.forEach(function(book) { %>
+                <li><strong>No:</strong> <%= book.bookNo %> | <strong>Name:</strong> <%= book.bookName %></li>
+            <% }); %>
+        <% } else { %>
+            <li>No books found.</li>
+        <% } %>
+    </ul>
+
+    <br>
+    <a href="/">Back to Home</a>
+</body>
+</html>
